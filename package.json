@@ -1,0 +1,19 @@
+{
+  "name": "hiruni-kaveesha-fullstack-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evaluation-aligned full-stack portfolio for Hiruni Kaveesha",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "latest",
+    "express": "latest",
+    "express-rate-limit": "latest",
+    "helmet": "latest",
+    "mongoose": "^9.9.2",
+    "nodemailer": "latest"
+  }
+}

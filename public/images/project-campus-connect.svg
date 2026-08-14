@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<rect width="800" height="450" fill="#20c99722"/>
+<rect x="285" y="28" width="230" height="394" rx="38" fill="#111827"/>
+<rect x="302" y="48" width="196" height="352" rx="28" fill="#ffffff"/>
+<rect x="322" y="78" width="156" height="58" rx="18" fill="#0d6efd"/>
+<rect x="322" y="158" width="74" height="86" rx="16" fill="#e9ecef"/>
+<rect x="404" y="158" width="74" height="86" rx="16" fill="#e9ecef"/>
+<rect x="322" y="262" width="156" height="44" rx="14" fill="#d1e7dd"/>
+<rect x="322" y="320" width="156" height="44" rx="14" fill="#e9ecef"/>
+<circle cx="400" cy="383" r="7" fill="#6c757d"/>
+<text x="352" y="113" font-family="Arial" font-size="16" font-weight="700" fill="#fff">CAMPUS</text>
+</svg>

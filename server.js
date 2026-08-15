@@ -54,8 +54,10 @@ app.use(
 app.use(express.json({ limit: "20kb" }));
 app.use(express.urlencoded({ extended: false, limit: "20kb" }));
 
-app.use(
-  "/api/contact",
+const apiRouter = express.Router();
+
+apiRouter.use(
+  "/contact",
   rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 8,
@@ -136,7 +138,7 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-app.get("/api/health", (req, res) => {
+apiRouter.get("/health", (req, res) => {
   res.json({
     success: true,
     service: "Hiruni Kaveesha Portfolio API",
@@ -145,7 +147,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.post("/api/contact", async (req, res) => {
+apiRouter.post("/contact", async (req, res) => {
   try {
     // Honeypot field. Real visitors should leave it empty.
     if (cleanText(req.body.company, 100)) {
@@ -208,7 +210,7 @@ app.post("/api/contact", async (req, res) => {
 });
 
 // Admin endpoint to read messages
-app.get("/api/messages", requireAdmin, async (req, res) => {
+apiRouter.get("/messages", requireAdmin, async (req, res) => {
   try {
     const messages = await Message.find().sort({ createdAt: -1 }).limit(1000);
     return res.json({
@@ -222,7 +224,7 @@ app.get("/api/messages", requireAdmin, async (req, res) => {
 });
 
 // Project Endpoints
-app.get("/api/projects", async (req, res) => {
+apiRouter.get("/projects", async (req, res) => {
   try {
     const projects = await Project.find();
     res.json({ success: true, projects });
@@ -231,7 +233,7 @@ app.get("/api/projects", async (req, res) => {
   }
 });
 
-app.post("/api/projects", requireAdmin, async (req, res) => {
+apiRouter.post("/projects", requireAdmin, async (req, res) => {
   try {
     const project = new Project(req.body);
     await project.save();
@@ -241,7 +243,7 @@ app.post("/api/projects", requireAdmin, async (req, res) => {
   }
 });
 
-app.put("/api/projects/:id", requireAdmin, async (req, res) => {
+apiRouter.put("/projects/:id", requireAdmin, async (req, res) => {
   try {
     const project = await Project.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!project) return res.status(404).json({ success: false, message: "Project not found" });
@@ -251,7 +253,7 @@ app.put("/api/projects/:id", requireAdmin, async (req, res) => {
   }
 });
 
-app.delete("/api/projects/:id", requireAdmin, async (req, res) => {
+apiRouter.delete("/projects/:id", requireAdmin, async (req, res) => {
   try {
     const project = await Project.findByIdAndDelete(req.params.id);
     if (!project) return res.status(404).json({ success: false, message: "Project not found" });
@@ -261,10 +263,17 @@ app.delete("/api/projects/:id", requireAdmin, async (req, res) => {
   }
 });
 
+app.use("/api", apiRouter);
+app.use("/.netlify/functions/api", apiRouter);
+
 app.use((req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, "index.html"));
 });
 
-app.listen(PORT, () => {
-  console.log(`Portfolio running at http://localhost:${PORT}`);
-});
+if (!process.env.NETLIFY && process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+    console.log(`Portfolio running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;

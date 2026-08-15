@@ -14,6 +14,7 @@
     "express-rate-limit": "latest",
     "helmet": "latest",
     "mongoose": "^9.9.2",
-    "nodemailer": "latest"
+    "nodemailer": "latest",
+    "serverless-http": "^4.0.0"
   }
 }

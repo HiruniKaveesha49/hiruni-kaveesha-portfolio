@@ -247,7 +247,7 @@ async function loadProjects() {
   if (!container) return;
   
   try {
-    const response = await fetch("/api/projects");
+    const response = await fetch("projects.json");
     if (!response.ok) throw new Error("Failed to load projects");
     
     const projects = await response.json();
@@ -456,28 +456,17 @@ contactForm.addEventListener("submit", async (event) => {
   formStatus.className = "mb-0 fw-semibold";
 
   const formData = new FormData(contactForm);
-
-  const payload = {
-    name: formData.get("name"),
-    email: formData.get("email"),
-    subject: formData.get("subject"),
-    message: formData.get("message"),
-    company: formData.get("company")
-  };
+  formData.append("form-name", contactForm.getAttribute("name") || "contact");
 
   try {
-    const response = await fetch("/api/contact", {
+    const response = await fetch("/", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(payload)
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(formData).toString()
     });
 
-    const result = await response.json();
-
     if (!response.ok) {
-      throw new Error(result.message || "Message could not be sent.");
+      throw new Error("Message could not be sent.");
     }
 
     formStatus.textContent =

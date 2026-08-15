@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Task Management System",
+    "description": "A web-based system designed to organize tasks, manage project workflows and improve productivity through a structured interface.",
+    "technologies": "HTML, CSS, JavaScript, PHP, MySQL",
+    "imageUrl": "images/project-task-management.svg",
+    "githubLink": "https://github.com/Dayaleeswaran/TaskManagement",
+    "individualRole": "Full-Stack Development, Database Design",
+    "category": "web",
+    "iconClass": "bi-kanban-fill"
+  },
+  {
+    "title": "Campus Connect Mobile Application",
+    "description": "A mobile application designed to improve communication, engagement and access to campus information and services.",
+    "technologies": "Java, Android Studio, Firebase",
+    "imageUrl": "images/project-campus-connect.svg",
+    "githubLink": "https://github.com/HiruniKaveesha49/CampusConnectMobileApplication",
+    "individualRole": "Mobile Development, UI/UX Design",
+    "category": "mobile",
+    "iconClass": "bi-phone-fill"
+  },
+  {
+    "title": "Hospital Theater Management System",
+    "description": "A robust system to streamline hospital theater scheduling, resource allocation, and patient tracking.",
+    "technologies": "Java, Spring Boot, MySQL",
+    "imageUrl": "images/project-hospital.svg",
+    "githubLink": "",
+    "individualRole": "Backend Development, System Architecture",
+    "category": "web",
+    "iconClass": "bi-hospital-fill"
+  },
+  {
+    "title": "UNIMATE Smart Student Companion App",
+    "description": "An AI-driven mobile application to help students organize their academic life, track progress, and receive personalized study recommendations.",
+    "technologies": "React Native, Node.js, MongoDB",
+    "imageUrl": "images/project-unimate.svg",
+    "githubLink": "",
+    "individualRole": "Frontend Development, API Integration",
+    "category": "mobile",
+    "iconClass": "bi-backpack-fill"
+  },
+  {
+    "title": "C++ Mini Game Collection",
+    "description": "A collection of classic arcade-style mini-games developed entirely in C++ with custom algorithms.",
+    "technologies": "C++, SDL2",
+    "imageUrl": "images/project-games.svg",
+    "githubLink": "",
+    "individualRole": "Game Logic, Physics implementation",
+    "category": "desktop",
+    "iconClass": "bi-controller"
+  },
+  {
+    "title": "RudraSafe",
+    "description": "An innovative digital safety solution developed for disaster management and emergency response coordination.",
+    "technologies": "Python, Django, React",
+    "imageUrl": "images/project-rudrasafe.svg",
+    "githubLink": "",
+    "individualRole": "Full-Stack Development",
+    "category": "innovation",
+    "iconClass": "bi-shield-fill-check"
+  }
+]
